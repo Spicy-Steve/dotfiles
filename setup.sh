@@ -238,9 +238,25 @@ if [ "$SHELL" != "$(which fish)" ]; then
     chsh -s "$(which fish)"
 fi
 
+# === Package Installation ===
+if [ $LINUX = "fedora" ]; then
+    echo "Installing terra repo..."
+    sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+
+    echo "Installing packages..."
+    $PKG_INSTALL -y android-tools ark btop cmatrix discord easyeffects fastfetch kate mangohud prismlauncher python python-websockets qbittorrent speedtest-cli steam vlc vlc-plugins-
+    
+    #VS Code
+    sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc && echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
+    sudo dnf install --refresh code
+fi
+
 # === Flatpak Installation ===
+echo "Enabling flatpak repository..."
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
 echo "Installing flatpaks..."
-flatpak install -y com.dec05eba.gpu_screen_recorder com.github.tchx84.Flatseal it.mijorus.gearlever org.localsend.localsend_app com.github.Matoking.protontricks com.steamgriddb.SGDBoop io.github.radiolamp.mangojuice
+flatpak install -y com.dec05eba.gpu_screen_recorder com.github.tchx84.Flatseal it.mijorus.gearlever org.localsend.localsend_app md.obsidian.Obsidian io.github.nokse22.Exhibit ca.vlacroix.Tally com.github.Matoking.protontricks com.steamgriddb.SGDBoop io.github.radiolamp.mangojuice 
 
 if command -v fastfetch  /dev/null; then
     fastfetch
