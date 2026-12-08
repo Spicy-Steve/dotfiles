@@ -95,9 +95,9 @@ if [ $LINUX = "arch" ]; then
     if ! command -v yay &> /dev/null; then
         echo "Installing yay (AUR helper)..."
         $PKG_INSTALL base-devel
-        mkdir ~/.yay
-        git clone https://aur.archlinux.org/yay-bin.git ~/.yay
-        cd ~/.yay
+        mkdir $HOME/.yay
+        git clone https://aur.archlinux.org/yay-bin.git $HOME/.yay
+        cd $HOME/.yay
         makepkg -si --noconfirm
     else
         echo "yay is already installed."
@@ -126,7 +126,7 @@ if [ $LINUX = "arch" ]; then
 fi
 
 # === Install Oh My Posh ===
-if [ ! -f "$HOME/.local/bin/oh-my-posh" || ~ -f "$HOME/bin/oh-my-posh" ]; then
+if [ ! -f "$HOME/.local/bin/oh-my-posh" || $HOME -f "$HOME/bin/oh-my-posh" ]; then
     echo "Installing Oh My Posh..."
     curl -s https://ohmyposh.dev/install.sh | bash -s
 else
@@ -156,8 +156,8 @@ echo "Applying KDE customization..."
 # === Apply cursor from dotfiles ===
 if [ -d "$DOTFILES_DIR/cursors" ]; then
     echo "Installing and applying custom cursor..."
-    mkdir -p ~/.icons
-    cp -r "$DOTFILES_DIR/cursors"/* ~/.icons/
+    mkdir -p $HOME/.icons
+    cp -r "$DOTFILES_DIR/cursors"/* $HOME/.icons/
 
     # Apply cursor (KDE or GNOME based)
     if command -v gsettings &> /dev/null; then
@@ -196,8 +196,8 @@ fi
 # Wallpaper
 if [ -d "$WALLPAPER_PATH" ]; then
     echo "Copying (not linking) wallpapers..."
-    mkdir -p ~/Pictures/Backgrounds/
-    cp -r "$WALLPAPER_PATH"/* ~/Pictures/Backgrounds/
+    mkdir -p $HOME/Pictures/Backgrounds/
+    cp -r "$WALLPAPER_PATH"/* $HOME/Pictures/Backgrounds/
 fi
 
 # === Fonts ===
@@ -207,8 +207,8 @@ if command -v oh-my-posh &> /dev/null; then
 fi
 
 if [ -d "$DOTFILES_DIR/fonts" ]; then
-    mkdir -p ~/.local/share/fonts/
-    cp -r "$DOTFILES_DIR/fonts/"* ~/.local/share/fonts/
+    mkdir -p $HOME/.local/share/fonts/
+    cp -r "$DOTFILES_DIR/fonts/"* $HOME/.local/share/fonts/
     fc-cache -fv
 else
     echo "No extra fonts found, skipping..."
@@ -217,85 +217,45 @@ fi
 # === Icons ===
 if [ -d "$DOTFILES_DIR/icons" ]; then
     echo "Installing custom icons..."
-    mkdir -p ~/.local/share/fonts/
-    cp -r "$DOTFILES_DIR/icons/"* ~/.local/share/icons/
+    mkdir -p $HOME/.local/share/fonts/
+    cp -r "$DOTFILES_DIR/icons/"* $HOME/.local/share/icons/
     fc-cache -fv
 else
     echo "No extra icons found, skipping..."
 fi
 
-# === KDE Only, skip otherwise ===
-if command -v plasmashell &> /dev/null; then
-    # === Config ===
-    if [ -d "$DOTFILES_DIR/kde-config" ]; then
-        echo "Copying config files..."
-        cp -r "$DOTFILES_DIR/kde-config/"* ~/.config/
-    fi
-
-    # === Konsole config ===
-    if [ -d "$DOTFILES_DIR/konsole" ]; then
-        echo "Applying Konsole profiles and color schemes..."
-        mkdir -p ~/.local/share/konsole/
-        cp -r "$DOTFILES_DIR/konsole/"* ~/.local/share/konsole/
-    fi
-else
-    echo "Plasma not installed, apply icons, colours, fonts, and wallpapers manually..."
+# === Konsole config ===
+if [ -d "$DOTFILES_DIR/konsole" ]; then
+    echo "Linking Konsole profiles and color schemes..."
+    mkdir -p $HOME/.local/share/konsole/
+    ln -sf "$DOTFILES_DIR/config/Breeze Blur.colorscheme" "$HOME/.local/share/konsole/Breeze Blur.colorscheme"
+    ln -sf "$DOTFILES_DIR/config/Fish.profile" "$HOME/.local/share/konsole/Fish.profile"
 fi
 
 # === Change default shell to zsh ===
-if [ "$SHELL" != "$(which zsh)" ]; then
-    echo "Changing default shell to zsh..."
-    chsh -s "$(which zsh)"
-fi
-
-# === Package Installation ===
-read -p "Would you like to install packages? [Y/n]" appsq
-appsq=${appsq,,}
-if [[ $appsq = "y" || $appsq = "yes" || -z $appsq ]]; then
-    if [ $LINUX = "fedora" ]; then
-        $PKG_INSTALL android-tools ark btop cava cmatrix discord easyeffects fastfetch mangohud python python-websockets qbittorrent qt6-qtwebsockets-devel speedtest-cli steam vlc vlc-plugins-all
-        
-        echo "Enabling flatpak repository..."
-        sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-    elif [ $LINUX = "arch" ]; then
-        $PKG_INSTALL android-tools ark btop cava discord easyeffects ffmpeg fastfetch firefox flatpak mangohud partitionmanager prismlauncher python python-websockets qbittorrent qt6-websockets speedtest-cli steam vlc vlc-plugins-all
-    elif [ $LINUX = "debian" ]; then
-        $PKG_INSTALL ark btop cava cmatrix discord easyeffects fastfetch flatpak google-android-platform-tools-installer goverlay mangohud python python-websockets qbittorrent qt6-websockets speedtest-cli steam vlc vlc-plugins-all
-    fi
-else
-    echo "Skipping package installation..."
+if [ "$SHELL" != "$(which fish)" ]; then
+    echo "Changing default shell to fish..."
+    chsh -s "$(which fish)"
 fi
 
 # === Flatpak Installation ===
-read -p "Would you like to install essential flatpak apps? [Y/n]" flatpakq
+read -p "Would you like to install extra flatpak apps? [Y/n]" flatpakq
 flatpakq=${flatpakq,,}
 if [[ $flatpakq = "y" || $flatpakq = "yes" || -z $flatpakq ]]; then
     flatpak install com.dec05eba.gpu_screen_recorder com.github.tchx84.Flatseal it.mijorus.gearlever org.localsend.localsend_app
     
     # === Ask for gaming flatpaks ===
-    read -p "Would you like to install essential gaming flatpaks? [Y/n]" gamefpk
+    read -p "Would you like to install extra gaming flatpaks? [Y/n]" gamefpk
     gamefpk=${gamefpk,,}
     if [[ $gamefpk = "y" || $gamefpk = "yes" || -z $gamefpk ]]; then
         echo "Installing gaming flatpaks..."
-        flatpak install -y com.github.Matoking.protontricks net.davidotek.pupgui2 com.steamgriddb.SGDBoop io.github.radiolamp.mangojuice
+        flatpak install -y com.github.Matoking.protontricks com.steamgriddb.SGDBoop io.github.radiolamp.mangojuice
     else
         echo "Skipping..."
         continue
     fi
-
 else
     echo "Skipping flatpak installation..."
-fi
-
-# === Package Installation (AUR) ===
-if [ $LINUX = "arch" ]; then
-    read -p "Would you like to install AUR packages? [Y/n]" aur_appsq
-    aur_appsq=${aur_appsq,,}
-    if [[ $aur_appsq = "y" || $aur_appsq = "yes" || -z $aur_appsq ]]; then
-        yay -S --needed visual-studio-code-bin plasma6-applets-kurve coolercontrol-bin
-    else
-        echo "Skipping AUR package installation..."
-    fi
 fi
 
 if command -v fastfetch  /dev/null; then
