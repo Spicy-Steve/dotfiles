@@ -244,7 +244,7 @@ if [ $LINUX = "fedora" ]; then
     sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 
     echo "Installing packages..."
-    $PKG_INSTALL -y android-tools ark btop cmatrix discord easyeffects fastfetch kate mangohud prismlauncher python python-websockets qbittorrent speedtest-cli steam vlc vlc-plugins-
+    $PKG_INSTALL -y android-tools ark btop cmatrix discord distrobox easyeffects fastfetch kate mangohud prismlauncher python python-websockets qbittorrent speedtest-cli steam vlc vlc-plugins-
     
     #VS Code
     sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc && echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
