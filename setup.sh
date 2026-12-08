@@ -239,24 +239,8 @@ if [ "$SHELL" != "$(which fish)" ]; then
 fi
 
 # === Flatpak Installation ===
-read -p "Would you like to install extra flatpak apps? [Y/n]" flatpakq
-flatpakq=${flatpakq,,}
-if [[ $flatpakq = "y" || $flatpakq = "yes" || -z $flatpakq ]]; then
-    flatpak install com.dec05eba.gpu_screen_recorder com.github.tchx84.Flatseal it.mijorus.gearlever org.localsend.localsend_app
-    
-    # === Ask for gaming flatpaks ===
-    read -p "Would you like to install extra gaming flatpaks? [Y/n]" gamefpk
-    gamefpk=${gamefpk,,}
-    if [[ $gamefpk = "y" || $gamefpk = "yes" || -z $gamefpk ]]; then
-        echo "Installing gaming flatpaks..."
-        flatpak install -y com.github.Matoking.protontricks com.steamgriddb.SGDBoop io.github.radiolamp.mangojuice
-    else
-        echo "Skipping..."
-        continue
-    fi
-else
-    echo "Skipping flatpak installation..."
-fi
+echo "Installing flatpaks..."
+flatpak install -y com.dec05eba.gpu_screen_recorder com.github.tchx84.Flatseal it.mijorus.gearlever org.localsend.localsend_app com.github.Matoking.protontricks com.steamgriddb.SGDBoop io.github.radiolamp.mangojuice
 
 if command -v fastfetch  /dev/null; then
     fastfetch
