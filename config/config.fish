@@ -14,5 +14,5 @@ if status is-interactive
     abbr -a ff "fastfetch"
     abbr -a omp "oh-my-posh"
 
-    oh-my-posh init fish --config ~/.dotfiles/spicysteve.omp.json | source
+    oh-my-posh init fish --config ~/.dotfiles/config/spicysteve.omp.json | source
 end
