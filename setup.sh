@@ -27,7 +27,7 @@ DOTFILES_REPO="dotfiles"
 DOTFILES_DIR="$HOME/.dotfiles"
 
 CURSOR_NAME="Bibata-Modern-Classic"            # Use from plasma-apply-cursortheme --list-themes
-ICON_THEME="Papirus-Dark"              # Choose: Papirus, Papirus-Dark, Papirus-Light
+ICON_THEME="Papirus"              # Choose: Papirus, Papirus-Dark, Papirus-Light
 ACCENT_COLOR="#ff0000"                 # Example: orange accent; use your hex color
 PLASMA_THEME="Breeze-Dark"             # Your preferred Plasma look & feel theme
 WALLPAPER_PATH="$DOTFILES_DIR/wallpapers"
@@ -176,7 +176,7 @@ echo "Installing Papirus icons..."
 $PKG_INSTALL papirus-icon-theme
 echo "Applying folder colours..."
 wget -qO- https://git.io/papirus-folders-install | sh
-papirus-folders -C carmine --theme Papirus-Dark
+papirus-folders -C carmine --theme $ICON_THEME
 
 # === KDE Only, skip otherwise ===
 if command -v plasmashell &> /dev/null; then
@@ -195,17 +195,23 @@ fi
 
 # Wallpaper
 if [ -d "$WALLPAPER_PATH" ]; then
-    echo "Copying wallpapers..."
+    echo "Copying (not linking) wallpapers..."
     mkdir -p ~/Pictures/Backgrounds/
     cp -r "$WALLPAPER_PATH"/* ~/Pictures/Backgrounds/
 fi
 
 # === Fonts ===
+echo "Installing custom fonts..."
+if command -v oh-my-posh &> /dev/null; then
+    oh-my-posh font install FiraMono
+fi
+
 if [ -d "$DOTFILES_DIR/fonts" ]; then
-    echo "Installing custom fonts..."
     mkdir -p ~/.local/share/fonts/
     cp -r "$DOTFILES_DIR/fonts/"* ~/.local/share/fonts/
     fc-cache -fv
+else
+    echo "No extra fonts found, skipping..."
 fi
 
 # === Icons ===
@@ -214,6 +220,8 @@ if [ -d "$DOTFILES_DIR/icons" ]; then
     mkdir -p ~/.local/share/fonts/
     cp -r "$DOTFILES_DIR/icons/"* ~/.local/share/icons/
     fc-cache -fv
+else
+    echo "No extra icons found, skipping..."
 fi
 
 # === KDE Only, skip otherwise ===
