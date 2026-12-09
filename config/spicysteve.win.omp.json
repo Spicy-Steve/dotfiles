@@ -157,12 +157,30 @@
           "invert_powerline": true
         },
         {
+          "type": "status",
+          "style": "diamond",
+          "foreground": "#46bf21",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#ff6600{{ end }}"
+          ],
+          "background": "#550000",
+          "background_templates": [
+            "{{ if gt .Code 0 }}#550000{{ end }}"
+          ],
+          "template": " {{ if gt .Code 0 }}{{ reason .Code }}{{ else }}\uf42e{{ end }} ",
+          "powerline_symbol": "\ue0b6",
+          "leading_diamond": "\ue0b6",
+          "invert_powerline": true,
+          "options": {
+            "always_enabled": true
+          }
+        },
+        {
           "type": "time",
           "style": "diamond",
           "foreground": "#000000",
           "background": "#ff2f2f",
           "template": " {{ .CurrentDate | date .Format }} \uf017 ",
-          "powerline_symbol": "\ue0b6",
           "leading_diamond": "\ue0b6",
           "trailing_diamond": "\u2593\u2592\u2591  ",
           "invert_powerline": true,
