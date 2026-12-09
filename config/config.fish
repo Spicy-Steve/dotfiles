@@ -1,7 +1,10 @@
 if status is-interactive
     # Commands to run in interactive sessions can go here
     set fish_greeting ""
-    cowsay -f stegosaurus "Cool Stegosaurus" \U0001F447
+    if type -q cowsay
+        cowsay -f stegosaurus "Cool Stegosaurus" \U0001F447
+    end
+
 
     # abbr
     abbr -a editfish "nvim ~/.config/fish/config.fish"
