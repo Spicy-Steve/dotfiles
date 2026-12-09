@@ -1,0 +1,187 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "console_title_template": "{{ .Shell }} in {{ .Folder }}",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#8c8e8f",
+          "template": "\u256d\u2500"
+        },
+        {
+          "type": "os",
+          "style": "diamond",
+          "foreground": "#000000",
+          "background": "#ff2f2f",
+          "template": " {{ if .WSL }}WSL at {{ end }}{{.Icon}} ",
+          "leading_diamond": "\u2591\u2592\u2593"
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "foreground": "#e4e4e4",
+          "background": "#550000",
+          "template": " \uf07c {{ .Path }} ",
+          "powerline_symbol": "\ue0b4",
+          "options": {
+            "home_icon": "~",
+            "style": "full"
+          }
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "foreground": "#000000",
+          "background": "#44ff37",
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#44ff37{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#f26d50{{ end }}",
+            "{{ if gt .Ahead 0 }}#21edff{{ end }}",
+            "{{ if gt .Behind 0 }}#4e9a06{{ end }}"
+          ],
+          "template": " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
+          "powerline_symbol": "\ue0b4",
+          "options": {
+            "branch_icon": "\uf126 "
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "filler": "<#8c8e8f>\u2500</>",
+      "segments": [
+        {
+          "type": "node",
+          "style": "powerline",
+          "foreground": "#ffffff",
+          "background": "#689f63",
+          "template": " {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} \ue718 ",
+          "powerline_symbol": "\ue0b6",
+          "invert_powerline": true
+        },
+        {
+          "type": "go",
+          "style": "powerline",
+          "foreground": "#111111",
+          "background": "#00acd7",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} \ue627 ",
+          "powerline_symbol": "\ue0b6",
+          "invert_powerline": true
+        },
+        {
+          "type": "julia",
+          "style": "powerline",
+          "foreground": "#111111",
+          "background": "#4063D8",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} \ue624 ",
+          "powerline_symbol": "\ue0b6",
+          "invert_powerline": true
+        },
+        {
+          "type": "python",
+          "style": "powerline",
+          "foreground": "#111111",
+          "background": "#FFDE57",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} \ue235 ",
+          "powerline_symbol": "\ue0b6",
+          "invert_powerline": true,
+          "options": {
+            "display_mode": "files",
+            "fetch_virtual_env": false
+          }
+        },
+        {
+          "type": "ruby",
+          "style": "powerline",
+          "foreground": "#ffffff",
+          "background": "#AE1401",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} \ue791 ",
+          "powerline_symbol": "\ue0b6",
+          "invert_powerline": true,
+          "options": {
+            "display_mode": "files"
+          }
+        },
+        {
+          "type": "azfunc",
+          "style": "powerline",
+          "foreground": "#ffffff",
+          "background": "#FEAC19",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} \uf0e7",
+          "powerline_symbol": "\ue0b6",
+          "invert_powerline": true,
+          "options": {
+            "display_mode": "files"
+          }
+        },
+        {
+          "type": "aws",
+          "style": "powerline",
+          "foreground": "#ffffff",
+          "background_templates": [
+            "{{if contains \"default\" .Profile}}#FFA400{{end}}",
+            "{{if contains \"jan\" .Profile}}#f1184c{{end}}"
+          ],
+          "template": " {{ .Profile }}{{ if .Region }}@{{ .Region }}{{ end }} \ue7ad ",
+          "powerline_symbol": "\ue0b6",
+          "invert_powerline": true,
+          "options": {
+            "display_default": false
+          }
+        },
+        {
+          "type": "root",
+          "style": "powerline",
+          "foreground": "#111111",
+          "background": "#ffff66",
+          "template": " \uf0ad ",
+          "powerline_symbol": "\ue0b6",
+          "invert_powerline": true
+        },
+        {
+          "type": "executiontime",
+          "style": "powerline",
+          "foreground": "#000000",
+          "background": "#fff940",
+          "template": " {{ .FormattedMs }} \uf252 ",
+          "powerline_symbol": "\ue0b6",
+          "invert_powerline": true
+        },
+        {
+          "type": "time",
+          "style": "diamond",
+          "foreground": "#000000",
+          "background": "#ff2f2f",
+          "template": " {{ .CurrentDate | date .Format }} \uf017 ",
+          "powerline_symbol": "\ue0b6",
+          "trailing_diamond": "\u2593\u2592\u2591  ",
+          "invert_powerline": true,
+          "options": {
+            "time_format": "03:04:05 PM"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#8c8e8f",
+          "template": "\u2570\u2500"
+        }
+      ]
+    }
+  ]
+}
