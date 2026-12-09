@@ -179,7 +179,9 @@
           "style": "diamond",
           "template": " {{ .CurrentDate | date .Format }} \uf017 ",
           "trailing_diamond": "\u2593\u2592\u2591  ",
-          "type": "time"
+          "type": "time",
+          "powerline_symbol": "\ue0b6",
+          "leading_diamond": "\ue0b6"
         }
       ],
       "type": "prompt"
