@@ -148,11 +148,12 @@
         },
         {
           "type": "executiontime",
-          "style": "powerline",
+          "style": "diamond",
           "foreground": "#000000",
           "background": "#fff940",
           "template": " {{ .FormattedMs }} \uf252 ",
           "powerline_symbol": "\ue0b6",
+          "leading_diamond": "\ue0b6",
           "invert_powerline": true
         },
         {
@@ -162,6 +163,7 @@
           "background": "#ff2f2f",
           "template": " {{ .CurrentDate | date .Format }} \uf017 ",
           "powerline_symbol": "\ue0b6",
+          "leading_diamond": "\ue0b6",
           "trailing_diamond": "\u2593\u2592\u2591  ",
           "invert_powerline": true,
           "options": {
