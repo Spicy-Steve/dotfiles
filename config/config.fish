@@ -13,6 +13,11 @@ if status is-interactive
     abbr -a remove "sudo pacman -Rns"
     abbr -a search "pacman -Ss"
 
+    #git
+    abbr -a gstat "git status"
+    abbr -a gcm "git commit -m"
+    abbr -a gitget "git fetch && git pull"
+
     abbr -a nv "nvim"
     abbr -a ff "fastfetch"
     abbr -a omp "oh-my-posh"
