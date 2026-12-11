@@ -15,7 +15,9 @@ if status is-interactive
 
     #git
     abbr -a gstat "git status"
+    abbr -a gca "git commit -a"
     abbr -a gcm "git commit -m"
+    abbr -a gcma "git commit -am"
     abbr -a gitget "git fetch && git pull"
 
     abbr -a nv "nvim"
