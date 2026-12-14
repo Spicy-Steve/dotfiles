@@ -3,6 +3,8 @@ if status is-interactive
     set fish_greeting ""
     if type -q cowsay
         cowsay -f stegosaurus "Cool Stegosaurus" \U0001F447
+    else if type -q fastfetch
+        fastfetch
     end
 
 
