@@ -256,7 +256,7 @@ echo "Enabling flatpak repository..."
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 echo "Installing flatpaks..."
-flatpak install -y com.dec05eba.gpu_screen_recorder com.github.tchx84.Flatseal it.mijorus.gearlever org.localsend.localsend_app md.obsidian.Obsidian io.github.nokse22.Exhibit ca.vlacroix.Tally com.github.Matoking.protontricks com.steamgriddb.SGDBoop io.github.radiolamp.mangojuice 
+flatpak install -y com.dec05eba.gpu_screen_recorder com.github.tchx84.Flatseal it.mijorus.gearlever org.localsend.localsend_app md.obsidian.Obsidian io.github.nokse22.Exhibit org.nickvision.tubeconverter io.github.ilya_zlobintsev.LACT ca.vlacroix.Tally com.github.Matoking.protontricks com.steamgriddb.SGDBoop io.github.radiolamp.mangojuice 
 
 if command -v fastfetch  /dev/null; then
     fastfetch
